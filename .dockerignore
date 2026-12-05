@@ -1,0 +1,32 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache & compiled files
+__pycache__/
+*.pyc
+
+# Notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# Secrets & local configuration
+.env
+.env.*
+
+# Version control & IDE files
+.git/
+.gitignore
+.vscode/
+
+# macOS
+.DS_Store
+
+# Docker files & docs
+Dockerfile
+.dockerignore
+docker-compose*.yml
+README.md
+
+# Extra requirements files (only requirements.txt is needed)
+requirements-*.txt

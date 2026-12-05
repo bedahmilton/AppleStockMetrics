@@ -31,17 +31,21 @@ An interactive stock dashboard built with **Python** and **Streamlit** to analyz
 | **Python** | Core programming language |
 | **Pandas** | Data loading and manipulation |
 | **Streamlit** | Dashboard framework and visualizations |
+| **Docker** | Containerized, one-command setup |
 
 ---
 
 ## 📁 Project Structure
 
 ```
-aapl-dashboard/
+AppleStockMetrics/
 ├── app.py                 # Main Streamlit dashboard
 ├── aapl_cleaned.csv       # Cleaned AAPL stock data
 ├── analysis.ipynb         # Data cleaning and analysis notebook
-├── requirements.txt       # Project dependencies
+├── requirements.txt       # Dashboard dependencies (streamlit, pandas)
+├── Dockerfile             # Container image definition
+├── docker-compose.yml     # One-command run setup
+├── .dockerignore          # Files excluded from the image
 └── README.md              # Project documentation
 ```
 
@@ -51,8 +55,8 @@ aapl-dashboard/
 
 **1. Clone the repo**
 ```bash
-git clone https://github.com/bedahmilton/your-repo.git
-cd your-repo
+git clone https://github.com/bedahmilton/AppleStockMetrics.git
+cd AppleStockMetrics
 ```
 
 **2. Install dependencies**
@@ -67,14 +71,64 @@ streamlit run app.py
 
 ---
 
+## 🐳 Run with Docker
+
+No Python setup needed. Docker packages the app, its dependencies and the dataset into one image.
+
+**Prerequisite:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+
+**1. Clone the repo**
+```bash
+git clone https://github.com/bedahmilton/AppleStockMetrics.git
+cd AppleStockMetrics
+```
+
+**2. Start the dashboard**
+```bash
+docker compose up --build
+```
+
+**3. Open it in your browser**
+
+[http://localhost:8501](http://localhost:8501)
+
+**4. Stop it**
+
+Press `Ctrl+C`, then clean up:
+```bash
+docker compose down
+```
+
+### Without Compose
+
+```bash
+docker build -t applestockmetrics:2.0 .
+docker run -p 8501:8501 applestockmetrics:2.0
+```
+
+### Docker Details
+
+| Detail | Info |
+|--------|------|
+| **Base image** | `python:3.14-slim` |
+| **Runs as** | Non-root user (`appuser`) |
+| **Port** | 8501 |
+| **Image size** | 823MB on disk, 183MB compressed (down from 1.12GB) |
+
+The image shrank by trimming `requirements.txt` to the two packages the dashboard imports (`streamlit` and `pandas`) and leaving the notebook tooling out. Most of what remains is Streamlit's own dependencies, mainly pyarrow, pandas and numpy.
+
+### Refreshing the data
+
+The dashboard reads `aapl_cleaned.csv`, which is copied into the image at build time. To update the data, rerun `analysis.ipynb` to regenerate the CSV, then rebuild with `docker compose up --build`.
+
+---
+
 ## 📦 Key Dependencies
 
 ```
 streamlit
 pandas
 ```
-
-> Full dependency list available in `requirements.txt`
 
 ---
 
